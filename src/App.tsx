@@ -52,7 +52,14 @@ export default function App() {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-gray-50/50">
+      <div
+        className="min-h-screen"
+        style={{
+          backgroundColor: "#070D1A",
+          backgroundImage:
+            "radial-gradient(ellipse 70% 45% at 5% 0%, oklch(0.18 0.055 248 / 0.55) 0%, transparent 65%), radial-gradient(ellipse 55% 55% at 95% 100%, oklch(0.15 0.045 268 / 0.45) 0%, transparent 65%)",
+        }}
+      >
         <Header />
 
         <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
@@ -152,7 +159,7 @@ export default function App() {
           )}
 
           {/* Footer légal */}
-          <footer className="text-center text-xs text-muted-foreground pb-4 space-y-1">
+          <footer className="text-center text-xs text-white/30 pb-4 space-y-1">
             <p>
               Données basées sur les taux URSSAF et DGFIP en vigueur (mise à
               jour février 2026). Ce calculateur est fourni à titre indicatif.
@@ -173,10 +180,12 @@ export default function App() {
 function EmptyState() {
   return (
     <Card className="border-dashed">
-      <CardContent className="py-16 text-center space-y-2">
-        <p className="text-4xl">🧮</p>
-        <p className="font-semibold text-lg">Saisissez votre chiffre d'affaires</p>
-        <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+      <CardContent className="py-16 text-center space-y-3">
+        <div className="mx-auto w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center font-display font-bold text-xl text-primary select-none">
+          €
+        </div>
+        <p className="font-display font-bold text-lg">Saisissez votre chiffre d'affaires</p>
+        <p className="text-muted-foreground text-sm max-w-sm mx-auto leading-relaxed">
           Entrez votre CA annuel estimé ci-dessus pour obtenir un calcul
           détaillé de vos cotisations sociales, impôts et informations TVA.
         </p>
